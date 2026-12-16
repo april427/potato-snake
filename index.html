@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Maximo's Christmas Feast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Mountains+of+Christmas:wght@700&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <main id="app">
+    <header id="hud">
+      <div class="title">Maximo's Christmas Feast</div>
+      <div class="progress">
+        <div class="bar"><div id="bar-fill"></div></div>
+        <span id="count">0 / 24</span>
+      </div>
+      <div id="last" class="last" title="Last dish eaten"><img id="last-img" alt="" /></div>
+    </header>
+
+    <div id="stage">
+      <canvas id="game"></canvas>
+
+      <div id="overlay-start" class="overlay">
+        <canvas id="start-spud" class="pixel big-spud" width="48" height="48"></canvas>
+        <h2>Maximo's Christmas Feast</h2>
+        <p>Guide Maximo to <b id="dish-total">24</b> dishes.<br />Every dish Maximo eats follows along behind!</p>
+        <p id="loading">Loading dishes… 0%</p>
+        <button id="start-btn" class="hidden">Start</button>
+        <p class="small">Arrow keys / WASD to steer · Space to pause · Swipe on phones</p>
+      </div>
+
+      <div id="overlay-pause" class="overlay hidden">
+        <h2>Paused</h2>
+        <p class="small">Press Space or tap to continue</p>
+      </div>
+
+      <div id="overlay-over" class="overlay hidden">
+        <h2>Oops!</h2>
+        <p id="over-msg"></p>
+        <button id="retry-btn">Try again</button>
+        <p class="small">or press Enter</p>
+      </div>
+    </div>
+
+    <p id="hint">Arrow keys / WASD · Space to pause · Swipe on phones</p>
+  </main>
+
+  <div id="win" class="hidden">
+    <canvas id="wreath"></canvas>
+    <div class="win-card">
+      <canvas id="win-spud" class="pixel" width="48" height="48"></canvas>
+      <h1>Merry Christmas</h1>
+      <p id="win-sub">Maximo ate 24 dishes!</p>
+      <button id="again-btn">Play again</button>
+    </div>
+    <canvas id="confetti"></canvas>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

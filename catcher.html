@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Maximo's Dish Tower</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Mountains+of+Christmas:wght@700&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .lives { font-size: 22px; letter-spacing: 2px; }
+    .lives .lost { opacity: 0.25; filter: grayscale(1); }
+    #hint a, .overlay a { color: var(--gold); }
+    #stage { cursor: grab; }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <main id="app">
+    <header id="hud">
+      <div class="title">Maximo's Dish Tower</div>
+      <div class="progress">
+        <div class="bar"><div id="bar-fill"></div></div>
+        <span id="count">0 / 10</span>
+      </div>
+      <div id="lives" class="lives" title="Lives"></div>
+    </header>
+
+    <div id="stage">
+      <canvas id="game"></canvas>
+
+      <div id="overlay-start" class="overlay">
+        <canvas id="start-maximo" class="pixel big-spud" width="48" height="48"></canvas>
+        <h2>Maximo's Dish Tower</h2>
+        <p>Catch the falling dishes and stack <b id="goal-text">10</b> on Maximo's head!<br />
+          Careful — the tower wobbles when he stops or turns too fast.<br />
+          Don't let dishes go splat, and watch out for coal.</p>
+        <p id="loading">Loading dishes… 0%</p>
+        <button id="start-btn" class="hidden">Start</button>
+        <p class="small">← → / A D to move · Space to pause · On phones: hold &amp; drag</p>
+      </div>
+
+      <div id="overlay-pause" class="overlay hidden">
+        <h2>Paused</h2>
+        <p class="small">Press Space or tap to continue</p>
+      </div>
+
+      <div id="overlay-over" class="overlay hidden">
+        <h2>Oh no!</h2>
+        <p id="over-msg"></p>
+        <button id="retry-btn">Try again</button>
+        <p class="small">or press Enter</p>
+      </div>
+    </div>
+
+    <p id="hint">← → / A D · Space to pause · <a href="index.html">Play Maximo's Christmas Feast</a></p>
+  </main>
+
+  <div id="win" class="hidden">
+    <canvas id="wreath"></canvas>
+    <div class="win-card">
+      <canvas id="win-maximo" class="pixel" width="48" height="48"></canvas>
+      <h1>Merry Christmas</h1>
+      <p id="win-sub">Maximo balanced 10 dishes!</p>
+      <button id="again-btn">Play again</button>
+    </div>
+    <canvas id="confetti"></canvas>
+  </div>
+
+  <script src="catcher.js"></script>
+</body>
+</html>
